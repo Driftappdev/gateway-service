@@ -1,0 +1,13 @@
+server:
+  port: 8088
+  read_timeout_seconds: 10
+  write_timeout_seconds: 15
+  idle_timeout_seconds: 60
+  shutdown_timeout_seconds: 10
+
+services:
+  auth_url: http://localhost:3010
+  user_url: http://localhost:8080
+  role_url: http://localhost:8081
+  userrole_url: http://localhost:8082
+  profile_url: http://localhost:8083
