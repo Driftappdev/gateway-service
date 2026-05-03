@@ -20,6 +20,7 @@ type Config struct {
 
 	Services struct {
 		AuthURL     string `yaml:"auth_url"`
+		IAMCoreURL  string `yaml:"iam_core_url"`
 		UserURL     string `yaml:"user_url"`
 		RoleURL     string `yaml:"role_url"`
 		UserRoleURL string `yaml:"userrole_url"`
@@ -39,6 +40,8 @@ func Load(path string) (*Config, error) {
 	}
 
 	overrideString(&cfg.Services.AuthURL, "AUTH_SERVICE_URL")
+	overrideString(&cfg.Services.AuthURL, "IDENTITY_SERVICE_URL")
+	overrideString(&cfg.Services.IAMCoreURL, "IAM_CORE_SERVICE_URL")
 	overrideString(&cfg.Services.UserURL, "USER_SERVICE_URL")
 	overrideString(&cfg.Services.RoleURL, "ROLE_SERVICE_URL")
 	overrideString(&cfg.Services.UserRoleURL, "USERROLE_SERVICE_URL")
@@ -62,6 +65,9 @@ func Load(path string) (*Config, error) {
 	}
 	if cfg.Services.AuthURL == "" {
 		cfg.Services.AuthURL = "http://localhost:3010"
+	}
+	if cfg.Services.IAMCoreURL == "" {
+		cfg.Services.IAMCoreURL = ""
 	}
 	if cfg.Services.UserURL == "" {
 		cfg.Services.UserURL = "http://localhost:8080"
@@ -88,11 +94,15 @@ func (c *Config) validate() error {
 	}
 	for name, raw := range map[string]string{
 		"auth_url":     c.Services.AuthURL,
+		"iam_core_url": c.Services.IAMCoreURL,
 		"user_url":     c.Services.UserURL,
 		"role_url":     c.Services.RoleURL,
 		"userrole_url": c.Services.UserRoleURL,
 		"profile_url":  c.Services.ProfileURL,
 	} {
+		if raw == "" && name == "iam_core_url" {
+			continue
+		}
 		if !strings.HasPrefix(raw, "http://") && !strings.HasPrefix(raw, "https://") {
 			return fmt.Errorf("services.%s must start with http:// or https://", name)
 		}

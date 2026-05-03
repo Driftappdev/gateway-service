@@ -3,23 +3,9 @@ module dift_backend_auth_go/gateway-service
 go 1.25.0
 
 require (
-	github.com/diftappdev/libpackage/auth v0.0.0-20260402104355-76a08934854e
-	github.com/diftappdev/libpackage/cache v0.0.0-20260402104355-76a08934854e
-	github.com/diftappdev/libpackage/circuit v0.0.0-20260402104355-76a08934854e
-	github.com/diftappdev/libpackage/error v0.0.0-20260402104355-76a08934854e
-	github.com/diftappdev/libpackage/logger v0.0.0-20260402104355-76a08934854e
-	github.com/diftappdev/libpackage/logmid v0.0.0-20260402104355-76a08934854e
-	github.com/diftappdev/libpackage/metrics v0.0.0-20260402104355-76a08934854e
-	github.com/diftappdev/libpackage/pagination v0.0.0-20260402104355-76a08934854e
-	github.com/diftappdev/libpackage/ratelimit v0.0.0-20260402104355-76a08934854e
-	github.com/diftappdev/libpackage/retry v0.0.0-20260402104355-76a08934854e
-	github.com/diftappdev/libpackage/sanitizer v0.0.0-20260402104355-76a08934854e
-	github.com/diftappdev/libpackage/timeout v0.0.0-20260402104355-76a08934854e
-	github.com/diftappdev/libpackage/tracing v0.0.0-20260402104355-76a08934854e
-	github.com/diftappdev/libpackage/validate v0.0.0-20260402104355-76a08934854e
-	github.com/diftappdev/libpackage/validator v0.0.0-20260402104355-76a08934854e
 	github.com/gin-gonic/gin v1.12.0
 	github.com/google/uuid v1.6.0
+	golang.org/x/crypto v0.50.0
 	gopkg.in/yaml.v3 v3.0.1
 )
 
@@ -35,12 +21,17 @@ require (
 require (
 	github.com/bytedance/sonic v1.15.0 // indirect
 	github.com/bytedance/sonic/loader v0.5.0 // indirect
+	github.com/cespare/xxhash/v2 v2.3.0 // indirect
 	github.com/cloudwego/base64x v0.1.6 // indirect
+	github.com/dgryski/go-rendezvous v0.0.0-20200823014737-9f7001d12a5f // indirect
 	github.com/gabriel-vasile/mimetype v1.4.12 // indirect
 	github.com/gin-contrib/sse v1.1.0 // indirect
+	github.com/go-logr/logr v1.4.3 // indirect
+	github.com/go-logr/stdr v1.2.2 // indirect
 	github.com/go-playground/locales v0.14.1 // indirect
 	github.com/go-playground/universal-translator v0.18.1 // indirect
 	github.com/go-playground/validator/v10 v10.30.1 // indirect
+	github.com/go-redis/redis/v8 v8.11.5 // indirect
 	github.com/goccy/go-json v0.10.5 // indirect
 	github.com/json-iterator/go v1.1.12 // indirect
 	github.com/klauspost/cpuid/v2 v2.3.0 // indirect
@@ -51,10 +42,55 @@ require (
 	github.com/pelletier/go-toml/v2 v2.2.4 // indirect
 	github.com/twitchyliquid64/golang-asm v0.15.1 // indirect
 	github.com/ugorji/go/codec v1.3.1 // indirect
+	go.opentelemetry.io/auto/sdk v1.2.1 // indirect
+	go.opentelemetry.io/otel v1.43.0 // indirect
+	go.opentelemetry.io/otel/metric v1.43.0 // indirect
+	go.opentelemetry.io/otel/trace v1.43.0 // indirect
+	go.uber.org/multierr v1.10.0 // indirect
+	go.uber.org/zap v1.28.0 // indirect
 	golang.org/x/arch v0.23.0 // indirect
-	golang.org/x/crypto v0.48.0 // indirect
-	golang.org/x/net v0.51.0 // indirect
-	golang.org/x/sys v0.41.0 // indirect
-	golang.org/x/text v0.34.0 // indirect
+	golang.org/x/net v0.52.0 // indirect
+	golang.org/x/sys v0.43.0 // indirect
+	golang.org/x/text v0.36.0 // indirect
 	google.golang.org/protobuf v1.36.11 // indirect
 )
+
+require github.com/PlatformCore/middleware v0.0.0
+
+require github.com/PlatformCore/engine-core/runtime v0.0.0
+
+require github.com/PlatformCore/engine-core/messaging v0.0.0
+
+require github.com/PlatformCore/engine-core/observability v0.0.0
+
+require github.com/PlatformCore/engine-core/resilience v0.0.0
+
+replace github.com/PlatformCore/middleware => ../middleware
+
+replace github.com/PlatformCore/engine-core/runtime => ../engine-core/runtime
+
+replace github.com/PlatformCore/engine-core/messaging => ../engine-core/messaging
+
+replace github.com/PlatformCore/engine-core/observability => ../engine-core/observability
+
+replace github.com/PlatformCore/engine-core/resilience => ../engine-core/resilience
+
+require github.com/PlatformCore/engine-core/transport v0.0.0
+
+require github.com/PlatformCore/engine-core/security v0.0.0
+
+require github.com/PlatformCore/engine-core/validation v0.0.0
+
+require github.com/PlatformCore/engine-core/tenant v0.0.0
+
+require github.com/PlatformCore/engine-core/plugins v0.0.0
+
+replace github.com/PlatformCore/engine-core/transport => ../engine-core/transport
+
+replace github.com/PlatformCore/engine-core/security => ../engine-core/security
+
+replace github.com/PlatformCore/engine-core/validation => ../engine-core/validation
+
+replace github.com/PlatformCore/engine-core/tenant => ../engine-core/tenant
+
+replace github.com/PlatformCore/engine-core/plugins => ../engine-core/plugins

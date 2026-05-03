@@ -1,16 +1,11 @@
 package servicecore
 
-import (
-	middleware "dift_backend_auth_go/gateway-service/internal/servicecore/middleware"
-	"github.com/gin-gonic/gin"
-)
+import "net/http"
 
-func UseDefaultMiddlewares(r *gin.Engine) {
-	r.Use(
-		middleware.Context(),
-		middleware.Audit(),
-		middleware.Permission(),
-		middleware.Idempotency(),
-		middleware.Validation(),
-	)
+// HTTPMiddleware defines standard servicecore HTTP middleware signature.
+type HTTPMiddleware func(http.Handler) http.Handler
+
+// DefaultHTTPMiddlewares returns enterprise baseline middleware chain placeholders.
+func DefaultHTTPMiddlewares() []HTTPMiddleware {
+	return []HTTPMiddleware{}
 }

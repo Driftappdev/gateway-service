@@ -1,7 +1,14 @@
 package servicecore
 
-import "dift_backend_auth_go/gateway-service/internal/wrapper"
+// ServiceError is a local enterprise-safe error envelope for servicecore.
+type ServiceError struct {
+	Code    string
+	Status  int
+	Message string
+}
 
-func NewServiceError(code string, status int, message string) *wrapper.BaseError {
-	return wrapper.NewBaseError(code, status, message)
+func (e *ServiceError) Error() string { return e.Message }
+
+func NewServiceError(code string, status int, message string) *ServiceError {
+	return &ServiceError{Code: code, Status: status, Message: message}
 }
